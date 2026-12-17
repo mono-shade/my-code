@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Belarus Quiz — Expert Mode</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;min-height:100vh;padding:20px;
+
+ display:flex;align-items:center;justify-content:center;
+
+ font-family:Inter,Arial,sans-serif;color:white;
+
+ background:
+
+ radial-gradient(circle at 10% 10%,#174e38,transparent 35%),
+
+ radial-gradient(circle at 90% 90%,#571b2c,transparent 35%),
+
+ #090e13;
+
+}
+
+.container{
+
+ width:100%;max-width:680px;padding:32px;
+
+ background:#ffffff0c;
+
+ border:1px solid #ffffff18;
+
+ backdrop-filter:blur(20px);
+
+ border-radius:27px;
+
+ box-shadow:0 25px 80px #0009;
+
+}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+.logo{font-size:15px;font-weight:900;letter-spacing:2px}
+
+.logo span{color:#ff6969}
+
+.tag{
+
+ font-size:11px;color:#ffb1b1;
+
+ background:#63242d;padding:9px 12px;border-radius:20px;
+
+}
+
+.hero{text-align:center;padding:35px 0 25px}
+
+.flag{font-size:65px}
+
+h1{font-size:clamp(29px,7vw,43px);font-weight:900;letter-spacing:-2px;margin:15px 0}
+
+h1 span{color:#7dffa8}
+
+.subtitle{color:#9da9b4;font-size:14px;line-height:1.7}
+
+.stats{display:flex;gap:10px;margin:25px 0}
+
+.stat{
+
+ flex:1;text-align:center;padding:15px 5px;
+
+ border:1px solid #ffffff14;background:#ffffff09;border-radius:15px
+
+}
+
+.stat strong{display:block;font-size:21px}
+
+.stat small{font-size:10px;color:#9da9b4}
+
+.primary{
+
+ width:100%;border:0;border-radius:14px;padding:17px;
+
+ background:linear-gradient(100deg,#36e878,#a5ffb8);
+
+ color:#092416;font-size:15px;font-weight:900;cursor:pointer;
+
+ transition:.2s
+
+}
+
+.primary:hover{transform:translateY(-3px);box-shadow:0 8px 25px #36e87840}
+
+.hidden{display:none!important}
+
+.progress-row{display:flex;justify-content:space-between;gap:10px;margin:25px 0 10px;font-size:12px;color:#aab4bd}
+
+.progress{height:7px;background:#ffffff15;border-radius:20px;overflow:hidden}
+
+.bar{height:100%;width:0;background:#69f99a;transition:.4s}
+
+.category{
+
+ display:inline-block;margin-top:25px;padding:7px 12px;
+
+ border-radius:8px;background:#1b5137;color:#9affb9;
+
+ font-size:10px;font-weight:800;letter-spacing:1px
+
+}
+
+.question{font-size:24px;line-height:1.4;font-weight:800;margin:18px 0 25px}
+
+.answers{display:grid;gap:11px}
+
+.answer{
+
+ width:100%;padding:16px;text-align:left;
+
+ border:1px solid #ffffff20;background:#ffffff08;
+
+ color:white;border-radius:13px;font-size:14px;cursor:pointer;
+
+ transition:.2s
+
+}
+
+.answer:hover:not(:disabled){border-color:#69f99a;background:#35df7915;transform:translateX(4px)}
+
+.answer:disabled{cursor:default}
+
+.correct{border-color:#35e87c!important;background:#35e87c25!important}
+
+.wrong{border-color:#ff6262!important;background:#ff626225!important}
+
+.feedback{margin:18px 0;min-height:45px;color:#a5ffb8;font-size:13px;line-height:1.6}
+
+.next{margin-top:5px}
+
+.result{text-align:center;padding:35px 0 5px}
+
+.result-icon{font-size:65px}
+
+.score{font-size:68px;font-weight:900;color:#7dffa8;margin:20px}
+
+.result p{color:#aab4bd;line-height:1.7}
+
+.note{font-size:12px;color:#81908a;margin-top:20px}
+
+@media(max-width:480px){
+
+ .container{padding:21px}
+
+ .question{font-size:21px}
+
+ .tag{font-size:9px}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+ <div class="top">
+
+  <div class="logo">BELARUS<span>.</span>QUIZ</div>
+
+  <div class="tag">🔥 EXPERT MODE</div>
+
+ </div>
+
+ <section id="start">
+
+  <div class="hero">
+
+   <div class="flag">🇧🇾</div>
+
+   <h1>Готов проверить<br><span>свои знания?</span></h1>
+
+   <div class="subtitle">
+
+    Это не обычная викторина.<br>
+
+    Только настоящие знатоки смогут пройти её!
+
+   </div>
+
+  </div>
+
+  <div class="stats">
+
+   <div class="stat"><strong>15</strong><small>ВОПРОСОВ</small></div>
+
+   <div class="stat"><strong>EXPERT</strong><small>СЛОЖНОСТЬ</small></div>
+
+   <div class="stat"><strong>15</strong><small>МАКС. БАЛЛОВ</small></div>
+
+  </div>
+
+  <button class="primary" onclick="startQuiz()">Начать испытание →</button>
+
+  <div class="note">История • География • Культура • Архитектура</div>
+
+ </section>
+
+ <section id="game" class="hidden">
+
+  <div class="progress-row">
+
+   <span id="counter"></span>
+
+   <span id="points">⭐ 0 баллов</span>
+
+  </div>
+
+  <div class="progress"><div class="bar" id="bar"></div></div>
+
+  <div class="category" id="category">ИСТОРИЯ</div>
+
+  <div class="question" id="question"></div>
+
+  <div class="answers" id="answers"></div>
+
+  <div class="feedback" id="feedback"></div>
+
+  <button class="primary next hidden" id="next" onclick="nextQuestion()">Далее →</button>
+
+ </section>
+
+ <section id="result" class="result hidden">
+
+  <div class="result-icon" id="resultIcon">🏆</div>
+
+  <h1 id="resultTitle">Результат</h1>
+
+  <div class="score" id="score">0/15</div>
+
+  <p id="resultText"></p>
+
+  <button class="primary" onclick="restart()">Попробовать ещё раз ↻</button>
+
+ </section>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+
+ category:"ИСТОРИЯ",
+
+ q:"В каком году была подписана Люблинская уния, объединившая Королевство Польское и Великое княжество Литовское в Речь Посполитую?",
+
+ a:["1385","1410","1569","1596"],
+
+ c:2,
+
+ info:"Люблинская уния была заключена в 1569 году."
+
+},
+
+{
+
+ category:"ИСТОРИЯ",
+
+ q:"В каком году был издан первый Статут Великого княжества Литовского?",
+
+ a:["1413","1529","1566","1588"],
+
+ c:1,
+
+ info:"Первый Статут ВКЛ был принят в 1529 году."
+
+},
+
+{
+
+ category:"ИСТОРИЯ",
+
+ q:"Какой белорусский город был одним из важнейших центров книгопечатания Франциска Скорины?",
+
+ a:["Полоцк","Вильнюс","Гродно","Брест"],
+
+ c:1,
+
+ info:"В Вильнюсе Скорина продолжил издательскую деятельность после пражского периода."
+
+},
+
+{
+
+ category:"ИСТОРИЯ",
+
+ q:"В каком году состоялась знаменитая битва под Оршей?",
+
+ a:["1410","1514","1569","1605"],
+
+ c:1,
+
+ info:"Битва под Оршей состоялась 8 сентября 1514 года."
+
+},
+
+{
+
+ category:"ИСТОРИЯ",
+
+ q:"Как назывался первый свод законов Великого княжества Литовского?",
+
+ a:["Судебник Казимира","Статут ВКЛ","Русская Правда","Магдебургское право"],
+
+ c:1,
+
+ info:"Первый Статут ВКЛ был издан в 1529 году."
+
+},
+
+{
+
+ category:"ИСТОРИЯ",
+
+ q:"Когда была провозглашена Белорусская Народная Республика?",
+
+ a:["25 марта 1918 года","1 января 1919 года","3 июля 1944 года","27 июля 1990 года"],
+
+ c:0,
+
+ info:"Провозглашение независимости БНР связано с Третьей уставной грамотой от 25 марта 1918 года."
+
+},
+
+{
+
+ category:"ИСТОРИЯ",
+
+ q:"В каком году была заключена Брестская уния?",
+
+ a:["1385","1569","1596","1667"],
+
+ c:2,
+
+ info:"Брестская церковная уния была заключена в 1596 году."
+
+},
+
+{
+
+ category:"ГЕОГРАФИЯ",
+
+ q:"Как называется самая высокая точка Беларуси?",
+
+ a:["Лысая гора","Дзержинская гора","Святая гора","Замковая гора"],
+
+ c:1,
+
+ info:"Дзержинская гора имеет высоту около 345 метров над уровнем моря."
+
+},
+
+{
+
+ category:"ГЕОГРАФИЯ",
+
+ q:"К бассейну какого моря относится большая часть территории Беларуси?",
+
+ a:["Балтийского","Чёрного","Северного","Каспийского"],
+
+ c:1,
+
+ info:"Большая часть территории Беларуси относится к бассейну Чёрного моря через Днепр."
+
+},
+
+{
+
+ category:"ГЕОГРАФИЯ",
+
+ q:"Какая река протекает через Могилёв и Гомель?",
+
+ a:["Неман","Западная Двина","Днепр","Западный Буг"],
+
+ c:2,
+
+ info:"Оба города расположены на реке Днепр."
+
+},
+
+{
+
+ category:"АРХИТЕКТУРА",
+
+ q:"В каком архитектурном стиле построена Фарная церковь в Несвиже?",
+
+ a:["Романский","Барокко","Готика","Классицизм"],
+
+ c:1,
+
+ info:"Несвижская Фарная церковь — выдающийся памятник раннего барокко."
+
+},
+
+{
+
+ category:"АРХИТЕКТУРА",
+
+ q:"Кто был архитектором дворцово-паркового комплекса в Гомеле в его известном классицистическом облике?",
+
+ a:["Карл Росси","Иван Старов","Адам Идзковский","Джакомо Кваренги"],
+
+ c:2,
+
+ info:"Адам Идзковский участвовал в перестройке дворца Румянцевых и Паскевичей."
+
+},
+
+{
+
+ category:"КУЛЬТУРА",
+
+ q:"Под каким литературным псевдонимом известен Иван Луцевич?",
+
+ a:["Якуб Колас","Максим Богданович","Янка Купала","Алесь Гарун"],
+
+ c:2,
+
+ info:"Иван Луцевич — настоящее имя Янки Купалы."
+
+},
+
+{
+
+ category:"КУЛЬТУРА",
+
+ q:"В каком городе Франциск Скорина напечатал первые книги Библии на старобелорусском языке?",
+
+ a:["Прага","Полоцк","Вильнюс","Краков"],
+
+ c:0,
+
+ info:"Первые издания Библии Скорины вышли в Праге в 1517 году."
+
+},
+
+{
+
+ category:"КУЛЬТУРА",
+
+ q:"Как называется знаменитая коллекция поясов, производство которых было организовано в Слуцке в XVIII веке?",
+
+ a:["Слуцкие пояса","Несвижские ленты","Полоцкие ткани","Гродненские полотна"],
+
+ c:0,
+
+ info:"Слуцкие пояса стали одним из известных символов декоративно-прикладного искусства Беларуси."
+
+}
+
+];
+
+let index=0,score=0,locked=false;
+
+function startQuiz(){
+
+ document.getElementById("start").classList.add("hidden");
+
+ document.getElementById("game").classList.remove("hidden");
+
+ showQuestion();
+
+}
+
+function showQuestion(){
+
+ locked=false;
+
+ const q=questions[index];
+
+ document.getElementById("counter").textContent=
+
+ `ВОПРОС ${index+1} / ${questions.length}`;
+
+ document.getElementById("points").textContent=`⭐ ${score} баллов`;
+
+ document.getElementById("bar").style.width=
+
+ `${index/questions.length*100}%`;
+
+ document.getElementById("category").textContent=q.category;
+
+ document.getElementById("question").textContent=q.q;
+
+ document.getElementById("feedback").textContent="";
+
+ document.getElementById("next").classList.add("hidden");
+
+ const area=document.getElementById("answers");
+
+ area.innerHTML="";
+
+ q.a.forEach((answer,i)=>{
+
+  const btn=document.createElement("button");
+
+  btn.className="answer";
+
+  btn.textContent=String.fromCharCode(65+i)+".  "+answer;
+
+  btn.onclick=()=>choose(i,btn);
+
+  area.appendChild(btn);
+
+ });
+
+}
+
+function choose(choice,btn){
+
+ if(locked)return;
+
+ locked=true;
+
+ const q=questions[index];
+
+ const buttons=document.querySelectorAll(".answer");
+
+ buttons.forEach((b,i)=>{
+
+  b.disabled=true;
+
+  if(i===q.c)b.classList.add("correct");
+
+ });
+
+ if(choice===q.c){
+
+  score++;
+
+  document.getElementById("feedback").textContent="✓ Правильно! "+q.info;
+
+ }else{
+
+  btn.classList.add("wrong");
+
+  document.getElementById("feedback").textContent=
+
+  "✕ Неверно. "+q.info;
+
+ }
+
+ document.getElementById("points").textContent=`⭐ ${score} баллов`;
+
+ document.getElementById("next").classList.remove("hidden");
+
+ document.getElementById("next").textContent=
+
+ index===questions.length-1?"Узнать результат →":"Следующий вопрос →";
+
+}
+
+function nextQuestion(){
+
+ index++;
+
+ if(index<questions.length)showQuestion();
+
+ else finish();
+
+}
+
+function finish(){
+
+ document.getElementById("game").classList.add("hidden");
+
+ document.getElementById("result").classList.remove("hidden");
+
+ document.getElementById("bar").style.width="100%";
+
+ document.getElementById("score").textContent=score+"/15";
+
+ let icon,title,txt;
+
+ if(score===15){
+
+  icon="👑";title="ЛЕГЕНДА БЕЛАРУСИ";
+
+  txt="Безупречный результат! Ты настоящий эксперт по истории и культуре страны.";
+
+ }else if(score>=12){
+
+  icon="🏆";title="ГРАНД-МАСТЕР";
+
+  txt="Фантастический результат! Твои знания впечатляют.";
+
+ }else if(score>=9){
+
+  icon="🥇";title="ЭКСПЕРТ";
+
+  txt="Ты отлично знаешь Беларусь. До высшего звания совсем немного!";
+
+ }else if(score>=6){
+
+  icon="🥈";title="ЗНАТОК";
+
+  txt="Хороший результат! Но самые сложные факты ещё впереди.";
+
+ }else{
+
+  icon="📚";title="НОВИЧОК";
+
+  txt="Это был сложный тест. Изучай историю Беларуси и попробуй снова!";
+
+ }
+
+ document.getElementById("resultIcon").textContent=icon;
+
+ document.getElementById("resultTitle").textContent=title;
+
+ document.getElementById("resultText").textContent=txt;
+
+}
+
+function restart(){
+
+ index=0;score=0;
+
+ document.getElementById("result").classList.add("hidden");
+
+ document.getElementById("game").classList.remove("hidden");
+
+ showQuestion();
+
+}
+
+</script>
+
+</body>
+
+</html>
